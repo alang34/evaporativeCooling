@@ -48,20 +48,9 @@ csv_box_2 = ['Data/mainData/box2/ambient-120s-2/70SCFH.csv',
              'Data/mainData/box2/ambient-120s-2/130SCFH.csv',
              'Data/mainData/box2/ambient-120s-2/140SCFH.csv',
              'Data/mainData/box2/ambient-120s-2/150SCFH.csv']
-csv_box_3 = ['Data/mainData/box2/humidityData/extraNew/19.csv',
-             'Data/mainData/box2/humidityData/extraNew/20.csv',
-             'Data/mainData/box2/humidityData/extraNew/32.csv',
-             'Data/mainData/box2/humidityData/extraNew/35.csv',
-             'Data/mainData/box2/humidityData/extraNew/37.csv',
-             'Data/mainData/box2/humidityData/extraNew/39.csv',
-             'Data/mainData/box2/humidityData/extraNew/40.csv',
-             'Data/mainData/box2/humidityData/extraNew/51.csv',
-             'Data/mainData/box2/humidityData/extraNew/52.csv',
-             'Data/mainData/box2/humidityData/extraNew/53.csv',
-             'Data/mainData/box2/humidityData/extraNew/62.csv',
-             'Data/mainData/box2/humidityData/extraNew/63.csv',
-             'Data/mainData/box2/humidityData/extraNew/64.csv',
-             ]
+humidity_data_dir = Path(__file__).resolve().parent / "Data/mainData/box2/humidityData/extraNew"
+csv_box_3 = [str(humidity_data_dir / f"{rh}.csv")
+             for rh in (19, 20, 32, 35, 37, 39, 40, 51, 52, 53, 62, 63, 64)]
 csv_70 = ['Data/mainData/box2/humidityData/new/30.csv',
            'Data/mainData/box2/humidityData/new/41.csv',
            'Data/mainData/box2/humidityData/new/55.csv',
@@ -139,7 +128,7 @@ def TRmultiplot(csv_singular, xVal, yVal, list, flags, rescale=False,
                 plot_val = smooth-smooth1
             baseline = plot_val[:20].mean()
 
-            plt.plot(df[xVal]/20000, plot_val, color=color, label=yVal + " " + el + " at " + Path(csv).stem + "RH%")
+            plt.plot(df[xVal], plot_val, color=color, label=yVal + " " + el + " at " + Path(csv).stem + "RH%")
     # plt.xscale("log")
     if rescale:
         plt.xlim(left=None, right = None)
@@ -149,6 +138,7 @@ def TRmultiplot(csv_singular, xVal, yVal, list, flags, rescale=False,
               else f'{xVal} vs {yVal} of sensors {", ".join(map(str, list))} vs. Sensor {reference_sensor}')
     plt.grid(True)
     plt.legend(bbox_to_anchor=(1.05, 1))
+    plt.tight_layout()
     plt.savefig('plot.png', bbox_inches='tight', dpi=300)
     plt.show()
     
